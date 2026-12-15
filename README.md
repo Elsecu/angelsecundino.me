@@ -12,7 +12,13 @@ python3 -m http.server 8000
 Open http://localhost:8000.
 
 ## Structure
-- `index.html`: introduction, about me, six featured projects, verified GitHub projects, stack, experience, credentials and contact.
+- `index.html`: concise introduction and selected project links.
+- `about.html`: personal background, interests and goals.
+- `projects.html`: six featured projects, technical diagrams and additional GitHub repositories.
+- `skills.html`: nine technical skill categories.
+- `experience.html`: employment, education and credentials.
+- `contact.html`: contact channels and optional CV download.
+- Each page is a real, directly accessible HTML document. Shared CSS and JavaScript keep navigation, translation and theme consistent. Relative links work on static hosting and GitHub Pages project paths.
 - `styles.css`: responsive layouts, light/dark themes, original architecture graphics and motion with reduced-motion support.
 - `app.js`: language and theme preferences, optional CV downloads.
 - `assets/`: site artwork and approved public assets.
@@ -29,4 +35,4 @@ The site does NOT generate CVs. The download button stays hidden per language un
 Before staging, verify that your Git repository root is this project directory, not a parent directory or another repository. Review staged files before a commit. A .gitignore does not untrack already committed files or remove secrets from Git history. Never commit real credentials, private files or tokens. Static HTML, CSS and JS are public to visitors after deployment; do not embed secrets.
 
 ## Content and sources
-English is default; Spanish translations are in data-es attributes. The GitHub public profile Elsecu confirms the linked projects. Additional LinkedIn credentials have not been independently verified, so no unverified certifications are claimed.
+English is default; Spanish translations are in data-es attributes. Language and color theme preferences persist across pages using localStorage. Layout adapts to desktop, tablet and mobile, with reduced-motion support. The GitHub public profile Elsecu confirms the linked projects. Technical skills, NASSCO experience, education, Stock-Flow and Resilium details were expanded using both user-provided CVs. The Spanish CV lists English B1, while the English CV lists B2 (TOEIC); the site retains the previously confirmed B2 level and iTEP Academic credential. Additional LinkedIn credentials have not been independently verified. The original CV PDFs could not be copied into the workspace; CV downloads are still disabled until the files are placed locally.

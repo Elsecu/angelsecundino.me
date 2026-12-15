@@ -1,6 +1,17 @@
 (() => {
   "use strict";
   const root = document.documentElement;
+  const oldSections = {
+    "#about": "about.html", "#projects": "projects.html", "#github-projects": "projects.html#github-projects",
+    "#stack": "skills.html", "#experience": "experience.html", "#contact": "contact.html",
+    "#resilium": "projects.html#resilium", "#hybrid-cloud-dr": "projects.html#hybrid-cloud-dr",
+    "#lamp-on-rhel": "projects.html#lamp-on-rhel", "#mini-servicios": "projects.html#mini-servicios",
+    "#stock-flow": "projects.html#stock-flow", "#monitor-camaras": "projects.html#monitor-camaras"
+  };
+  if (root.dataset.page === "home" && Object.prototype.hasOwnProperty.call(oldSections, location.hash)) {
+    location.replace(oldSections[location.hash]);
+    return;
+  }
   const readPreference = (key) => {
     try { return localStorage.getItem(key); }
     catch { return null; }
@@ -51,9 +62,11 @@
     });
     languageButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.language === language)));
     const cvFile = cvFiles[language];
-    cvLink.hidden = !cvFile;
-    if (cvFile) cvLink.href = cvFile;
-    else cvLink.removeAttribute("href");
+    if (cvLink) {
+      cvLink.hidden = !cvFile;
+      if (cvFile) cvLink.href = cvFile;
+      else cvLink.removeAttribute("href");
+    }
     updateThemeLabel();
     if (persist) savePreference("portfolio-language", language);
   }
@@ -61,7 +74,7 @@
   function setTheme(next, persist = true) {
     theme = next === "dark" ? "dark" : "light";
     root.dataset.theme = theme;
-    themeMeta.content = theme === "dark" ? "#0a1220" : "#f5f7fa";
+    themeMeta.content = theme === "dark" ? "#181b19" : "#fcfcfb";
     updateThemeLabel();
     if (persist) {
       themePreference = theme;

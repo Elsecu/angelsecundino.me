@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cloud, DevOps, networking and software projects by Angel Secundino Sanchez.">
+  <meta name="theme-color" content="#fcfcfb">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects | Angel Secundino">
+  <meta property="og:description" content="Cloud, DevOps, networking and software projects by Angel Secundino Sanchez.">
+  <title data-es="Proyectos | Angel Secundino">Projects | Angel Secundino</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>try { const t=localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme=t==="light"||t==="dark"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"; } catch (_) {}</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-es="Saltar al contenido">Skip to content</span></a>
+  <header class="site-header shell">
+    <a href="index.html" class="wordmark" aria-label="Angel Secundino home" data-es-label="Inicio de Angel Secundino"><span class="brand-mark" aria-hidden="true">as<span>_</span></span><span class="wordmark-name">angelsecundino.me</span></a>
+    <nav class="site-nav" aria-label="Main navigation" data-es-label="Navegación principal">
+      <a href="index.html"><span data-es="Inicio">Home</span></a>
+      <a href="about.html"><span data-es="Sobre mí">About</span></a>
+      <a href="projects.html" aria-current="page"><span data-es="Proyectos">Projects</span></a>
+      <a href="skills.html"><span data-es="Habilidades">Skills</span></a>
+      <a href="experience.html"><span data-es="Experiencia">Experience</span></a>
+      <a href="contact.html"><span data-es="Contacto">Contact</span></a>
+    </nav>
+    <div class="preferences">
+      <div class="language-switch" role="group" aria-label="Language" data-es-label="Idioma">
+        <button type="button" data-language="en" aria-pressed="true" lang="en">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language="es" aria-pressed="false" lang="es">ES</button>
+      </div>
+      <span class="preference-divider" aria-hidden="true"></span>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+        <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 15.1A8.7 8.7 0 0 1 8.9 3.5 9 9 0 1 0 20.5 15.1Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="shell page-main" id="main">
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><h1 id="projects-title"><span data-es="Proyectos destacados">Selected projects</span></h1><span class="counter">01–06</span></div>
+      <div class="project-list"><article class="project-card" id="resilium">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual diagram of three servers running Proxmox and Kubernetes" data-es-label="Diagrama conceptual de tres servidores con Proxmox y Kubernetes" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="25" data-es="ALTA DISPONIBILIDAD">HIGH AVAILABILITY</text><path class="connection" d="M56 115V139H264V115 M160 115V153"/><rect class="node" x="16" y="39" width="80" height="76" rx="7"/><rect class="server-slot" x="27" y="50" width="58" height="14" rx="3"/><rect class="server-slot" x="27" y="70" width="58" height="14" rx="3"/><circle class="signal" cx="36" cy="57" r="2.5"/><circle class="signal" cx="36" cy="77" r="2.5"/><text class="node-sub" x="56" y="101" data-es="NODO 01">NODE 01</text><rect class="node" x="120" y="39" width="80" height="76" rx="7"/><rect class="server-slot" x="131" y="50" width="58" height="14" rx="3"/><rect class="server-slot" x="131" y="70" width="58" height="14" rx="3"/><circle class="signal" cx="140" cy="57" r="2.5"/><circle class="signal" cx="140" cy="77" r="2.5"/><text class="node-sub" x="160" y="101" data-es="NODO 02">NODE 02</text><rect class="node" x="224" y="39" width="80" height="76" rx="7"/><rect class="server-slot" x="235" y="50" width="58" height="14" rx="3"/><rect class="server-slot" x="235" y="70" width="58" height="14" rx="3"/><circle class="signal" cx="244" cy="57" r="2.5"/><circle class="signal" cx="244" cy="77" r="2.5"/><text class="node-sub" x="264" y="101" data-es="NODO 03">NODE 03</text><rect class="node node-active" x="43" y="153" width="234" height="48" rx="7"/><text class="node-title" x="160.0" y="171.0">Kubernetes + Proxmox</text><text class='node-sub' x='160.0' y='189.0'>HA / self-healing</text></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">01 <span aria-hidden="true">/</span> <span data-es="ALTA DISPONIBILIDAD">HIGH AVAILABILITY</span></p>
+          <h3>Resilium</h3>
+          <p class="project-summary"><span data-es="Arquitectura de alta disponibilidad en tres servidores, basada en ANSI/TIA-942-C. Proxmox y Kubernetes con self-healing y sin puntos únicos de falla.">High-availability architecture across three servers, based on ANSI/TIA-942-C. Proxmox and Kubernetes with self-healing and no single points of failure.</span></p>
+          <div class="chips"><span class="chip">Proxmox</span><span class="chip">Kubernetes</span><span class="chip">HA</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="Arquitectura de tres servidores basada en ANSI/TIA-942-C.">Three-server architecture based on ANSI/TIA-942-C.</span></li><li><span data-es="Virtualización con Proxmox y orquestación de contenedores con Kubernetes.">Virtualization with Proxmox and container orchestration with Kubernetes.</span></li><li><span data-es="Diseñada para autosanación mediante virtualización y orquestación de contenedores.">Designed for self-healing through virtualization and container orchestration.</span></li><li><span data-es="Balanceo de carga y redundancia física para asegurar la continuidad y eliminar puntos únicos de falla.">Load balancing and physical redundancy to maintain continuity and eliminate single points of failure.</span></li></ul>
+        </div>
+      </details>
+    </article><article class="project-card" id="hybrid-cloud-dr">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual diagram of AWS EKS primary and Proxmox standby" data-es-label="Diagrama conceptual de AWS EKS primario y Proxmox en espera" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="24" data-es="RECUPERACIÓN ANTE DESASTRES">DISASTER RECOVERY</text><rect class="node node-active" x="16" y="47" width="136" height="71" rx="7"/><text class="node-title" x="84.0" y="76.5">AWS EKS</text><text class='node-sub' x='84.0' y='94.5'>us-west-2</text><rect class="node" x="168" y="47" width="136" height="71" rx="7"/><text class="node-title" x="236.0" y="76.5">Proxmox + K8s</text><text class='node-sub' x='236.0' y='94.5'>warm standby</text><path class="connection dashed" d="M84 118V154H236V118"/><rect class="node" x="89" y="154" width="142" height="44" rx="7"/><text class="node-title" x="160.0" y="180.0">NIST SP 800-34</text></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">02 <span aria-hidden="true">/</span> <span data-es="RECUPERACIÓN ANTE DESASTRES">DISASTER RECOVERY</span></p>
+          <h3>Hybrid Cloud DR</h3>
+          <p class="project-summary"><span data-es="Recuperación ante desastres bajo NIST SP 800-34, con AWS EKS (us-west-2) como entorno primario y Proxmox + Kubernetes como warm standby.">Disaster recovery under NIST SP 800-34, with AWS EKS (us-west-2) as the primary environment and Proxmox + Kubernetes as warm standby.</span></p>
+          <div class="chips"><span class="chip">AWS EKS</span><span class="chip">Kubernetes</span><span class="chip">NIST</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="Primario: Amazon EKS en us-west-2.">Primary: Amazon EKS in us-west-2.</span></li><li><span data-es="Entorno de recuperación: Proxmox y Kubernetes en warm standby.">Recovery environment: Proxmox and Kubernetes in warm standby.</span></li><li><span data-es="Planeación de recuperación bajo NIST SP 800-34.">Recovery planning under NIST SP 800-34.</span></li></ul>
+        </div>
+      </details>
+    </article><article class="project-card" id="lamp-on-rhel">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual diagram of load balancing, RHEL instances and Aurora MySQL" data-es-label="Diagrama conceptual de balanceo, instancias RHEL y Aurora MySQL" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="24">AWS / RHEL</text><rect class="node node-active" x="112" y="38" width="96" height="34" rx="7"/><text class="node-title" x="160.0" y="59.0">ALB</text><path class="connection" d="M160 72V85H85V101 M160 85H235V101"/><rect class="node" x="20" y="101" width="130" height="45" rx="7"/><text class="node-title" x="85.0" y="117.5">SuiteCRM</text><text class='node-sub' x='85.0' y='135.5'>EC2 / AMI</text><rect class="node" x="170" y="101" width="130" height="45" rx="7"/><text class="node-title" x="235.0" y="117.5">SuiteCRM</text><text class='node-sub' x='235.0' y='135.5'>EC2 / AMI</text><path class="connection" d="M85 146V161H235V146 M160 161V173"/><rect class="node node-active" x="93" y="173" width="134" height="34" rx="7"/><text class="node-title" x="160.0" y="194.0">Aurora MySQL</text></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">03 <span aria-hidden="true">/</span> <span data-es="ARQUITECTURA AWS">AWS ARCHITECTURE</span></p>
+          <h3>LAMP on RHEL (AWS)</h3>
+          <p class="project-summary"><span data-es="SuiteCRM en AWS con RHEL, Aurora MySQL, Application Load Balancer y Auto Scaling Group desde una AMI.">SuiteCRM on AWS with RHEL, Aurora MySQL, an Application Load Balancer and an Auto Scaling Group from an AMI.</span></p>
+          <div class="chips"><span class="chip">AWS</span><span class="chip">Aurora</span><span class="chip">ALB</span><span class="chip">ASG</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="SuiteCRM sobre Red Hat Enterprise Linux.">SuiteCRM on Red Hat Enterprise Linux.</span></li><li><span data-es="Application Load Balancer y Auto Scaling Group desde una AMI.">Application Load Balancer and Auto Scaling Group using an AMI.</span></li><li><span data-es="Aurora MySQL para los datos de la aplicación.">Aurora MySQL for application data.</span></li></ul>
+        </div>
+      </details>
+    </article><article class="project-card" id="mini-servicios">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual diagram of FastAPI services, independent databases and Redis" data-es-label="Diagrama conceptual de servicios FastAPI, bases de datos independientes y Redis" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="24">DOCKER</text><rect class="node node-active" x="16" y="45" width="136" height="46" rx="7"/><text class="node-title" x="84.0" y="62.0">FastAPI</text><text class='node-sub' x='84.0' y='80.0' data-es="servicio A">service A</text><rect class="node node-active" x="168" y="45" width="136" height="46" rx="7"/><text class="node-title" x="236.0" y="62.0">FastAPI</text><text class='node-sub' x='236.0' y='80.0' data-es="servicio B">service B</text><path class="connection dashed" d="M84 91V111 M236 91V111 M152 68H168 M160 68V161"/><rect class="node" x="16" y="111" width="136" height="39" rx="7"/><text class="node-title" x="84.0" y="134.5">PostgreSQL</text><rect class="node" x="168" y="111" width="136" height="39" rx="7"/><text class="node-title" x="236.0" y="134.5">PostgreSQL</text><rect class="node node-active" x="109" y="166" width="102" height="37" rx="7"/><text class="node-title" x="160.0" y="188.5">Redis</text></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">04 <span aria-hidden="true">/</span> <span data-es="MICROSERVICIOS">MICROSERVICES</span></p>
+          <h3>mini-servicios</h3>
+          <p class="project-summary"><span data-es="Microservicios con FastAPI, una base de datos PostgreSQL por servicio y caché Redis, en contenedores Docker.">Containerized microservices built with FastAPI, a PostgreSQL database per service and Redis caching.</span></p>
+          <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="Microservicios FastAPI con bases de datos PostgreSQL independientes.">FastAPI microservices with independent PostgreSQL databases.</span></li><li><span data-es="Caché Redis y contenedores Docker.">Redis caching and Docker containers.</span></li></ul><a class="text-link repo-link" href="https://github.com/Elsecu/mini-servicios" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.4-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.8-2.3c2.6-.3 5.3-1.3 5.3-5.8A4.5 4.5 0 0 0 18 6.8a4.2 4.2 0 0 0-.1-3.1S17 3.4 15 4.9a11.4 11.4 0 0 0-6 0C7 3.4 6.1 3.7 6.1 3.7A4.2 4.2 0 0 0 6 6.8 4.5 4.5 0 0 0 4.5 10c0 4.5 2.7 5.5 5.3 5.8A3 3 0 0 0 9 18v3.5"/></svg><span data-es="Ver código en GitHub">View source on GitHub</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    </article><article class="project-card" id="stock-flow">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual diagram of RBAC, PostgreSQL and an inventory dashboard" data-es-label="Diagrama conceptual de RBAC, PostgreSQL y dashboard de inventario" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="25" data-es="INVENTARIO / RBAC">INVENTORY / RBAC</text><rect class="node node-active" x="16" y="49" width="106" height="53" rx="7"/><text class="node-title" x="69.0" y="69.5">RBAC</text><text class='node-sub' x='69.0' y='87.5' data-es="permisos">permissions</text><path class="connection" d="M122 76H150"/><rect class="node" x="150" y="49" width="154" height="53" rx="7"/><text class="node-title" x="227.0" y="69.5">PostgreSQL</text><text class='node-sub' x='227.0' y='87.5'>triggers</text><path class="connection" d="M227 102V121H160V137"/><rect class="node" x="69" y="137" width="182" height="64" rx="7"/><text class="node-sub" x="160" y="153">DASHBOARD</text><rect class="chart-bar" x="106" y="174" width="17" height="13" rx="2"/><rect class="chart-bar" x="130" y="166" width="17" height="21" rx="2"/><rect class="chart-bar" x="154" y="179" width="17" height="8" rx="2"/><rect class="chart-bar" x="178" y="160" width="17" height="27" rx="2"/><rect class="chart-bar" x="202" y="169" width="17" height="18" rx="2"/></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">05 <span aria-hidden="true">/</span> <span data-es="APLICACIÓN DE BASE DE DATOS">DATABASE APPLICATION</span></p>
+          <h3>Stock-Flow</h3>
+          <p class="project-summary"><span data-es="Aplicación de escritorio para inventarios, movimientos de stock, auditorías y reportes, con autenticación segura, PostgreSQL y dashboards.">Desktop application for inventory, stock movements, audits and reports, with secure authentication, PostgreSQL and dashboards.</span></p>
+          <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">RBAC</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="Gestión de inventario, movimientos de stock, auditorías y reportes.">Inventory management, stock movements, audits and reporting.</span></li><li><span data-es="Autenticación segura y control de acceso por roles (RBAC) con permisos específicos.">Secure authentication and role-based access control (RBAC) with specific permissions.</span></li><li><span data-es="Backend en PostgreSQL con triggers y validaciones.">PostgreSQL backend with triggers and validations.</span></li><li><span data-es="Dashboards interactivos e interfaces animadas.">Interactive dashboards and animated interfaces.</span></li></ul>
+        </div>
+      </details>
+    </article><article class="project-card" id="monitor-camaras">
+      <div class="project-main">
+        <figure class="project-figure"><svg class="diagram" viewBox="0 0 320 220" role="img" aria-label="Conceptual monitoring table with approximately 1,600 nodes and 30-day history" data-es-label="Diagrama conceptual de tabla de monitoreo de aproximadamente 1,600 nodos e historial de 30 días" xmlns="http://www.w3.org/2000/svg"><text class="diagram-label" x="160" y="24" data-es="MONITOREO DE RED">NETWORK MONITORING</text><rect class="node" x="17" y="42" width="286" height="122" rx="8"/><path class="connection" d="M17 68H303"/><circle class="signal" cx="31" cy="55" r="3"/><circle class="signal" cx="43" cy="55" r="3"/><circle class="signal" cx="55" cy="55" r="3"/><text class="node-sub" x="160" y="59">PYTHON / WINDOWS</text><rect class="server-slot" x="30" y="78" width="260" height="16" rx="3"/><circle class="signal" cx="42" cy="86" r="3"/><path class="connection" d="M54 86h54 m18 0h71 m18 0h54"/><rect class="server-slot" x="30" y="103" width="260" height="16" rx="3"/><circle class="signal" cx="42" cy="111" r="3"/><path class="connection" d="M54 111h54 m18 0h71 m18 0h54"/><rect class="server-slot" x="30" y="128" width="260" height="16" rx="3"/><circle class="signal" cx="42" cy="136" r="3"/><path class="connection" d="M54 136h54 m18 0h71 m18 0h54"/><rect class="node node-active" x="55" y="177" width="210" height="29" rx="7"/><text class="node-title" x="160.0" y="195.5" data-es="~1,600 nodos / 30 días">~1,600 nodes / 30 days</text></svg></figure>
+        <div class="project-copy">
+          <p class="eyebrow project-meta">06 <span aria-hidden="true">/</span> <span data-es="AUTOMATIZACIÓN DE REDES">NETWORK AUTOMATION</span></p>
+          <h3>MonitorCamaras</h3>
+          <p class="project-summary"><span data-es="Aplicación Windows que mide la latencia de aproximadamente 1,600 nodos, con historial de 30 días, tracert masivo y exportación a Excel.">Windows application for measuring latency across approximately 1,600 nodes, with 30-day history, bulk tracert and Excel export.</span></p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Networking</span></div>
+        </div>
+      </div>
+      <details class="project-details">
+        <summary><span class="summary-open"><span data-es="Ver proyecto">View project</span> <span aria-hidden="true">→</span></span><span class="summary-close"><span data-es="Ocultar detalles">Hide details</span> <span aria-hidden="true">↑</span></span></summary>
+        <div class="detail-body">
+          <p class="eyebrow"><span data-es="Resumen técnico">Technical overview</span></p>
+          <ul><li><span data-es="Mide la latencia de aproximadamente 1,600 nodos.">Measures the latency of approximately 1,600 nodes.</span></li><li><span data-es="Historial de 30 días y tracert masivo.">30-day history and bulk tracert.</span></li><li><span data-es="Exporta resultados a Excel.">Exports results to Excel.</span></li></ul><a class="text-link repo-link" href="https://github.com/Elsecu/Monitor-de-Camaras-Secu" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.4-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.8-2.3c2.6-.3 5.3-1.3 5.3-5.8A4.5 4.5 0 0 0 18 6.8a4.2 4.2 0 0 0-.1-3.1S17 3.4 15 4.9a11.4 11.4 0 0 0-6 0C7 3.4 6.1 3.7 6.1 3.7A4.2 4.2 0 0 0 6 6.8 4.5 4.5 0 0 0 4.5 10c0 4.5 2.7 5.5 5.3 5.8A3 3 0 0 0 9 18v3.5"/></svg><span data-es="Ver código en GitHub">View source on GitHub</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    </article></div>
+    </section>
+    <section class="section" id="github-projects" aria-labelledby="github-title">
+      <div class="section-heading"><h2 id="github-title"><span data-es="Más proyectos de GitHub">More from GitHub</span></h2><a class="text-link" href="https://github.com/Elsecu?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-es="Ver todos">View all</span> ↗</a></div>
+      <div class="repo-grid">
+        <article class="repo-card"><p class="eyebrow">JAVASCRIPT / TIZEN</p><h3>TizenLiteBrowser</h3><p><span data-es="Módulo de navegación ligero para Samsung TizenBrew, pensado para control remoto.">Lightweight browser module for Samsung TizenBrew, designed for remote-control navigation.</span></p><a href="https://github.com/Elsecu/TizenLiteBrowser" target="_blank" rel="noopener noreferrer"><span data-es="Ver repositorio">View repository</span> ↗</a></article>
+        <article class="repo-card"><p class="eyebrow">PYTHON / POSTGRESQL</p><h3>API Practice · Sale System</h3><p><span data-es="Práctica de una API que conecta el frontend de un sistema de ventas con PostgreSQL.">An API practice project connecting a sales frontend to PostgreSQL.</span></p><a href="https://github.com/Elsecu/API-Practice-Sale-System" target="_blank" rel="noopener noreferrer"><span data-es="Ver repositorio">View repository</span> ↗</a></article>
+        <article class="repo-card"><p class="eyebrow">PYTHON / BASH / POWERSHELL</p><h3>Scripting &amp; Automation</h3><p><span data-es="Prácticas de scripting para automatizar tareas y mejorar la eficiencia.">Scripting exercises for task automation and efficiency.</span></p><a href="https://github.com/Elsecu/Scripting-skills-for-automation-and-task-efficiency" target="_blank" rel="noopener noreferrer"><span data-es="Ver repositorio">View repository</span> ↗</a></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer shell"><span>Angel Secundino Sanchez <span class="footer-separator">·</span> Tijuana, MX</span><a href="#main"><span data-es="Volver arriba">Back to top</span> <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
