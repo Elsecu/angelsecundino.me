@@ -1,0 +1,8 @@
+{
+  "name": "angelsecundino",
+  "deploy": {
+    "install": "true",
+    "build": "node scripts/build-amplify.mjs",
+    "output_directory": "dist"
+  }
+}

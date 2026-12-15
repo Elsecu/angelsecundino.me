@@ -1,0 +1,26 @@
+# Source deployments use an explicit project allowlist.
+# The deployed dist/ directory is assembled separately by the build script.
+/*
+!/.amplifyignore
+!/.gitignore
+!/amplify.jsonc
+!/index.html
+!/about.html
+!/projects.html
+!/skills.html
+!/experience.html
+!/contact.html
+!/styles.css
+!/app.js
+!/scripts/
+/scripts/*
+!/scripts/build-amplify.mjs
+!/images_pro/
+/images_pro/*
+!/images_pro/resilium.png
+!/images_pro/Faillover.png
+!/images_pro/LAMP.png
+!/images_pro/microservices.png
+!/images_pro/stockflow.png
+!/images_pro/MonitorCamaras.png
+!/images_pro/logo.svg

@@ -2,6 +2,8 @@
 
 Personal bilingual portfolio of Angel Secundino Sanchez — Information Technology student focused on cloud, networking, cybersecurity and infrastructure.
 
+**[Documentación técnica completa en español](DOCUMENTACION.md)** — desarrollo, arquitectura, despliegue en AWS Amplify Gen 3, configuración DNS con Namecheap y mantenimiento.
+
 ## Local preview
 No framework, build step or package installation is required.
 
@@ -26,6 +28,62 @@ Open http://localhost:8000.
 - `.gitignore`: safeguards for private documents, credentials, local configuration and generated files.
 
 Project cover images open in a modal viewer with zoom, close button, backdrop dismissal and Escape. Original image links also work when JavaScript is disabled.
+
+## Deploy on AWS Amplify Gen 3
+
+This portfolio is a static multi-page site. No backend, package installation, VPC, database or server is required.
+
+`amplify.jsonc` configures the Amplify app name `angelsecundino` and a no-dependency build. Run:
+
+```bash
+node scripts/build-amplify.mjs
+```
+
+The build copies only the explicitly approved HTML, CSS, JS and project images to `dist/`. It verifies relative references and refuses unexpected files in the output. `dist/` is ignored by Git. `.amplifyignore` also restricts files uploaded during a source deployment. When adding new assets, review and update both allowlists before publishing; never add credentials or private CVs.
+
+### First preview deployment
+
+Run from the repository root with a valid AWS CLI login, and use the same AWS Region for all commands.
+
+```bash
+aws amplifygen3 app list
+aws amplifygen3 app get --app angelsecundino
+```
+
+Check your account's Amplify plan and whether this app already exists. Only if the name is free, the Region is supported, and you are ready to create the app, run:
+
+```bash
+aws amplifygen3 create --name angelsecundino
+node scripts/build-amplify.mjs
+aws amplifygen3 deploy --prebuilt dist
+```
+
+If the app already exists and is confirmed to belong to this portfolio, skip `create`. Use the actual `Visit:` URL from the deployment output to review all six pages, images, languages and themes. If credentials are expired, sign in with `aws login` and repeat the read-only app list. If the CLI reports an unsupported Region, select a supported Region and use the same `--region` in each command.
+
+After verifying preview and approving a production release, the production command is `aws amplifygen3 deploy --prebuilt dist -e production`. To enable automatic deployments, commit the local deployment configuration to your existing repository and connect the verified repo and branch with `aws amplifygen3 app edit --git . --git-branch main`; this associates production with future pushes to main. Follow the AWS/GitHub authorization link if prompted. No production deployment, Git connection or domain/DNS change is performed by the build script.
+
+### Custom domain with Namecheap
+
+Keep the domain registration and existing DNS provider unchanged. After confirming the preview and completing the production deployment, check the domain's nameservers in Namecheap. If Namecheap manages the DNS records, use Amplify's manual DNS mode:
+
+```bash
+aws amplifygen3 domain add angelsecundino.me --app angelsecundino -e production --dns-type manual
+aws amplifygen3 domain get angelsecundino.me --app angelsecundino
+```
+
+In Namecheap, open Domain List → Manage → Advanced DNS → Host Records and add the exact values returned by Amplify. If the domain uses another DNS provider, make these changes at that provider instead. Do not replace unrelated mail, verification or other DNS records. No custom domain DNS targets are hardcoded in this repository.
+
+After the records propagate, verify activation and the managed TLS certificate:
+
+```bash
+aws amplifygen3 domain verify angelsecundino.me --app angelsecundino --watch --timeout 10m
+```
+
+Once the apex domain is active, optionally add a redirect from `www.angelsecundino.me` to `angelsecundino.me` and apply the new DNS values Amplify prints:
+
+```bash
+aws amplifygen3 domain add www.angelsecundino.me --app angelsecundino --redirect-to angelsecundino.me --dns-type manual
+```
 
 ## Updating CVs
 The site does NOT generate CVs. The download button stays hidden per language until an official PDF is supplied and approved for publication.
