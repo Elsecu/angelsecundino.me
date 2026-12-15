@@ -91,6 +91,39 @@
   setTheme(theme, false);
   setLanguage(language, false);
 
+  // Mobile navigation stays in one horizontal, touch-scrollable row.
+  // On page changes, keep the current page visible without scrolling the body.
+  function setupMobileNavigation() {
+    const nav = document.querySelector(".site-nav");
+    if (!nav) return;
+    const current = nav.querySelector('[aria-current="page"]');
+    if (!current) return;
+    const narrow = window.matchMedia("(max-width: 760px)");
+    const keepCurrentVisible = () => {
+      if (!narrow.matches || nav.scrollWidth <= nav.clientWidth) return;
+      const viewport = nav.getBoundingClientRect();
+      const item = current.getBoundingClientRect();
+      const inset = 5;
+      if (item.left < viewport.left + inset) {
+        nav.scrollLeft += item.left - viewport.left - inset;
+      } else if (item.right > viewport.right - inset) {
+        nav.scrollLeft += item.right - viewport.right + inset;
+      }
+    };
+    const schedule = () => {
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(keepCurrentVisible);
+      } else {
+        keepCurrentVisible();
+      }
+    };
+    schedule();
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("pageshow", schedule);
+    languageButtons.forEach(button => button.addEventListener("click", schedule));
+  }
+  setupMobileNavigation();
+
   // Native dialog keeps project screenshots in the current tab. If the
   // browser has no dialog support, the ordinary image links remain usable.
   function setupProjectLightbox() {

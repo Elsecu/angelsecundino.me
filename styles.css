@@ -860,3 +860,51 @@ html.lightbox-open { overflow:hidden; }
   .lightbox-zoom { padding-inline:7px; }
 }
 @media print { .project-lightbox { display:none!important; } }
+
+/* A single, horizontally swipeable navigation bar on phones and small tablets.
+   Keep the header compact, the current page clear, and each tap target generous. */
+@media (max-width:760px) {
+  .site-nav {
+    display:flex;
+    flex:0 0 100%;
+    flex-wrap:nowrap;
+    align-items:center;
+    order:3;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    margin:1px 0 0;
+    gap:5px;
+    padding:4px 1px 7px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:var(--diagram-line) transparent;
+    scroll-padding-inline:6px;
+  }
+  .site-nav::-webkit-scrollbar { height:3px; }
+  .site-nav::-webkit-scrollbar-thumb { background:var(--diagram-line);border-radius:5px; }
+  .site-nav a {
+    flex:0 0 auto;
+    min-width:max-content;
+    min-height:44px;
+    padding:0 13px;
+    border-radius:6px;
+    font-size:15px;
+    white-space:nowrap;
+    text-align:center;
+    justify-content:center;
+    scroll-margin-inline:5px;
+  }
+  .site-nav a span { overflow-wrap:normal; }
+  .site-nav a[aria-current="page"] { background:var(--accent-soft);color:var(--accent); }
+  .site-nav a::after { left:13px;right:13px;width:auto;bottom:5px; }
+  .site-nav a:focus-visible { outline-offset:-2px; }
+}
+@media (max-width:380px) {
+  .site-nav { gap:4px; }
+  .site-nav a { font-size:14px;padding-inline:12px; }
+  .site-nav a::after { left:12px;right:12px; }
+}
