@@ -90,4 +90,66 @@
 
   setTheme(theme, false);
   setLanguage(language, false);
+
+  // Enhance the content with a short reveal when it comes into view.
+  // The unenhanced site remains fully visible when JS or IntersectionObserver
+  // is unavailable, or when the visitor prefers reduced motion.
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function setupReveals() {
+    if (motionPreference.matches || typeof IntersectionObserver !== "function") return;
+    const elements = document.querySelectorAll(
+      ".section-heading, .about-story, .about-direction, .work-row, .project-card, " +
+      ".repo-card, .stack-card, .timeline-item, .credential-group, .resource-link, " +
+      ".contact-links a, .home-note"
+    );
+    const pending = new Set();
+    const reveal = (element) => {
+      element.classList.remove("reveal-pending");
+      element.classList.add("reveal-visible");
+      pending.delete(element);
+      observer.unobserve(element);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) reveal(target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -24px 0px" });
+
+    elements.forEach((element, index) => {
+      // Animate items on entry, but never conceal anything already visible,
+      // including a directly linked project on load.
+      const rect = element.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top < window.innerHeight) {
+        if (rect.bottom > 0) {
+          element.style.setProperty("--reveal-delay", `${(index % 3) * 45}ms`);
+          element.classList.add("reveal-visible");
+        }
+        return;
+      }
+      pending.add(element);
+      element.classList.add("reveal-pending");
+      element.style.setProperty("--reveal-delay", `${(index % 3) * 45}ms`);
+      observer.observe(element);
+      element.addEventListener("focusin", () => {
+        if (pending.has(element)) reveal(element);
+      }, { once: true });
+    });
+    motionPreference.addEventListener?.("change", (event) => {
+      if (event.matches) {
+        pending.forEach(element => {
+          element.classList.remove("reveal-pending");
+          observer.unobserve(element);
+        });
+        pending.clear();
+        observer.disconnect();
+      }
+    });
+    // Also restore any pending content when the viewport is resized.
+    window.addEventListener("resize", () => {
+      pending.forEach(element => {
+        if (element.getBoundingClientRect().top < window.innerHeight) reveal(element);
+      });
+    }, { passive: true });
+  }
+  setupReveals();
 })();
