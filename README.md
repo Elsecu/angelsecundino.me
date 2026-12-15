@@ -14,15 +14,18 @@ Open http://localhost:8000.
 ## Structure
 - `index.html`: concise introduction and selected project links.
 - `about.html`: personal background, interests and goals.
-- `projects.html`: six featured projects, technical diagrams and additional GitHub repositories.
+- `projects.html`: six featured projects, technical diagrams and four additional GitHub repositories (including this portfolio).
 - `skills.html`: current technical skills and technologies used in projects.
 - `experience.html`: employment, education and credentials.
 - `contact.html`: contact channels and optional CV download.
 - Each page is a real, directly accessible HTML document. Shared CSS and JavaScript keep navigation, translation and theme consistent. Relative links work on static hosting and GitHub Pages project paths.
-- `styles.css`: responsive layouts, light/dark themes, original architecture graphics and viewport reveals, interactive transitions and motion with reduced-motion support.
-- `app.js`: language and theme preferences, optional CV downloads.
+- `styles.css`: responsive layouts, light/dark themes, interactive technical-focus panel, architecture graphics, reading progress, viewport reveals and interactive transitions and motion with reduced-motion support.
+- `app.js`: language and theme preferences, optional CV downloads, and an accessible same-page project image viewer.
 - `assets/`: site artwork and approved public assets.
+- `images_pro/`: original cover images supplied by the owner for all six featured projects.
 - `.gitignore`: safeguards for private documents, credentials, local configuration and generated files.
+
+Project cover images open in a modal viewer with zoom, close button, backdrop dismissal and Escape. Original image links also work when JavaScript is disabled.
 
 ## Updating CVs
 The site does NOT generate CVs. The download button stays hidden per language until an official PDF is supplied and approved for publication.
@@ -37,6 +40,6 @@ Before staging, verify that your Git repository root is this project directory, 
 ## Content and sources
 English is default; Spanish translations are in data-es attributes. The color theme defaults to the device's system preference; the manual language and theme settings persist across all pages. Layout adapts to desktop, tablet and mobile.
 
-The current professional profile is based on the owner's latest questionnaire. The TSU is completed and the Information Technology and Digital Innovation Engineering degree is in progress (seventh academic term). NASSCO employment is 2020–2024. The four AWS Academy courses are listed as completed training, not independent AWS professional certifications. CCNA and AWS Academy Cloud Operations are in preparation. English is B2 with both iTEP and TOEIC confirmed by the owner. The existing nine projects are retained.
+The current professional profile is based on the owner's latest questionnaire. The TSU is completed and the Information Technology and Digital Innovation Engineering degree is in progress (seventh academic term). NASSCO employment is 2020–2024. The four AWS Academy courses are listed as completed training, not independent AWS professional certifications. CCNA and AWS Academy Cloud Operations are in preparation. English is B2 with both iTEP and TOEIC confirmed by the owner. The original nine projects are retained and this portfolio is included as the tenth project.
 
 CV download buttons remain disabled until revised PDFs are provided and approved for publication. No professional photo has been added.

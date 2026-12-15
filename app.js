@@ -91,6 +91,78 @@
   setTheme(theme, false);
   setLanguage(language, false);
 
+  // Native dialog keeps project screenshots in the current tab. If the
+  // browser has no dialog support, the ordinary image links remain usable.
+  function setupProjectLightbox() {
+    const dialog = document.getElementById("project-lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const title = document.getElementById("lightbox-title");
+    const image = document.getElementById("lightbox-image");
+    const stage = document.getElementById("lightbox-stage");
+    const zoomButton = document.getElementById("lightbox-zoom");
+    const zoomLabel = document.getElementById("lightbox-zoom-label");
+    const closeButton = document.getElementById("lightbox-close");
+    if (!title || !image || !stage || !zoomButton || !zoomLabel || !closeButton) return;
+    let opener = null;
+
+    function setZoom(zoomed) {
+      stage.classList.toggle("is-zoomed", zoomed);
+      zoomButton.setAttribute("aria-pressed", String(zoomed));
+      zoomLabel.textContent = language === "es"
+        ? (zoomed ? "Ajustar" : "Ampliar")
+        : (zoomed ? "Fit" : "Zoom");
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+
+    document.querySelectorAll(".project-cover-link").forEach(link => {
+      link.addEventListener("click", event => {
+        // Respect explicit modified clicks and assistive technology.
+        if (event.defaultPrevented || event.button > 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+        const source = link.getAttribute("href");
+        if (!source) return;
+        const project = link.closest(".project-card");
+        const projectTitle = project?.querySelector("h3")?.textContent?.trim();
+        title.textContent = projectTitle || (language === "es" ? "Imagen del proyecto" : "Project image");
+        image.alt = language === "es" ? (link.dataset.imageEs || title.textContent)
+                                      : (link.dataset.imageEn || title.textContent);
+        image.src = source;
+        image.hidden = false;
+        setZoom(false);
+        try {
+          dialog.showModal();
+        } catch (_) {
+          image.hidden = true;
+          image.removeAttribute("src");
+          return;
+        }
+        event.preventDefault();
+        opener = link;
+        root.classList.add("lightbox-open");
+        closeButton.focus({ preventScroll: true });
+      });
+    });
+    zoomButton.addEventListener("click", () => {
+      setZoom(zoomButton.getAttribute("aria-pressed") !== "true");
+    });
+    closeButton.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    // The native Escape/cancel behavior closes the dialog, too. All close
+    // paths restore scrolling and keyboard focus to the original cover.
+    dialog.addEventListener("close", () => {
+      root.classList.remove("lightbox-open");
+      image.hidden = true;
+      image.removeAttribute("src");
+      setZoom(false);
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+  }
+  setupProjectLightbox();
+
   // Enhance the content with a short reveal when it comes into view.
   // The unenhanced site remains fully visible when JS or IntersectionObserver
   // is unavailable, or when the visitor prefers reduced motion.
@@ -121,14 +193,14 @@
       const rect = element.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top < window.innerHeight) {
         if (rect.bottom > 0) {
-          element.style.setProperty("--reveal-delay", `${(index % 3) * 45}ms`);
+          element.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
           element.classList.add("reveal-visible");
         }
         return;
       }
       pending.add(element);
       element.classList.add("reveal-pending");
-      element.style.setProperty("--reveal-delay", `${(index % 3) * 45}ms`);
+      element.style.setProperty("--reveal-delay", `${(index % 3) * 70}ms`);
       observer.observe(element);
       element.addEventListener("focusin", () => {
         if (pending.has(element)) reveal(element);
@@ -152,4 +224,32 @@
     }, { passive: true });
   }
   setupReveals();
+
+  // Lightweight reading progress; only a single update per animation frame.
+  // The CSS indicator is hidden by default and does not intercept clicks.
+  const readingProgress = document.querySelector(".reading-progress");
+  if (readingProgress && typeof window.requestAnimationFrame === "function") {
+    let frameRequested = false;
+    const refreshProgress = () => {
+      const scrollable = Math.max(0, root.scrollHeight - window.innerHeight);
+      const progress = scrollable > 0
+        ? Math.max(0, Math.min(1, window.scrollY / scrollable))
+        : 0;
+      readingProgress.style.setProperty("--reading-progress", progress.toFixed(4));
+      frameRequested = false;
+    };
+    const queueProgress = () => {
+      if (!frameRequested) {
+        frameRequested = true;
+        window.requestAnimationFrame(refreshProgress);
+      }
+    };
+    window.addEventListener("scroll", queueProgress, { passive: true });
+    window.addEventListener("resize", queueProgress, { passive: true });
+    window.addEventListener("pageshow", queueProgress);
+    document.addEventListener("toggle", queueProgress, true);
+    // Language changes can alter the page height.
+    languageButtons.forEach(button => button.addEventListener("click", queueProgress));
+    refreshProgress();
+  }
 })();
