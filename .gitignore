@@ -1,0 +1,66 @@
+# Local credentials and secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+credentials
+credentials.json
+secrets/
+private/
+.aws/
+.ssh/
+.gnupg/
+.npmrc
+.netrc
+# Cloud and IaC local state
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraformrc
+terraform.rc
+# Private documents: publish only separately reviewed public copies
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.csv
+# Tool/IDE state
+.codex/
+.agents/
+library-read-*/
+.vscode/
+.idea/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+# Other local-only settings and keys
+.envrc
+config.local.*
+settings.local.*
+secrets.*
+!secrets.example.*
+id_rsa
+id_ed25519
+*.secret
+*.token
+*.sqlite
+*.sqlite3
+*.db
+*.zip
